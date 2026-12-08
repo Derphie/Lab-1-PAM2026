@@ -1,4 +1,4 @@
-package md.student.flutter_state_lab
+package md.student.car_service_log
 
 import io.flutter.embedding.android.FlutterActivity
 

@@ -1,37 +1,24 @@
-import 'package:material_ui/material_ui.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter/material.dart';
 
-import 'features/learning/cubit/learning_cubit.dart';
-import 'features/learning/data/learning_repository.dart';
-import 'features/learning/screens/home_screen.dart';
+import 'data/log_store.dart';
+import 'presentation/log_page.dart';
 
-void main() => runApp(const LearningApp());
+void main() => runApp(const CarLogApp());
 
-class LearningApp extends StatelessWidget {
-  const LearningApp({super.key, this.repository});
-  final LearningRepository? repository;
+class CarLogApp extends StatelessWidget {
+  const CarLogApp({super.key});
+
   @override
-  Widget build(BuildContext context) => BlocProvider(
-    create: (_) =>
-        LearningCubit(repository ?? AssetLearningRepository())..load(),
-    child: MaterialApp(
-      title: 'Learnspace',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF5265DC)),
-        scaffoldBackgroundColor: const Color(0xFFF7F8FC),
-        appBarTheme: const AppBarTheme(backgroundColor: Color(0xFFF7F8FC)),
-        inputDecorationTheme: InputDecorationTheme(
-          filled: true,
-          fillColor: Colors.white,
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(18),
-            borderSide: BorderSide.none,
-          ),
-        ),
+  Widget build(BuildContext context) => MaterialApp(
+    title: 'Car Service Log',
+    debugShowCheckedModeBanner: false,
+    theme: ThemeData(
+      colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF146D57)),
+      inputDecorationTheme: const InputDecorationTheme(
+        border: OutlineInputBorder(),
       ),
-      home: const HomeScreen(),
+      cardTheme: const CardThemeData(margin: EdgeInsets.zero),
     ),
+    home: LogPage(store: LogStore()),
   );
 }
